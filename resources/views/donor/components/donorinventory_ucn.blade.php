@@ -1,0 +1,1 @@
+<a data-bs-toggle="tooltip" data-bs-original-title="Screening Result" class="btn px-1 text-info fs-3 ps-0 me-2" href="{{url('admin/screeningresult/'.$row->visitId)}}">{{ $row->ucn }}</a>

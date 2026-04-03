@@ -1,0 +1,69 @@
+id: dka_acidosis
+label: Diabetic ketoacidosis presentation and treatment
+duration: 10h
+
+baseline:
+  # --- Electrolytes / metabolic
+  K:            {mean: 5.5,   sd: 0.3}
+  Na:           {mean: 132,   sd: 4}
+  Glucose:      {mean: 420,   sd: 30}
+  pH:           {mean: 7.10,  sd: 0.03}
+  Bicarbonate:  {mean: 10,    sd: 2}      # low in DKA
+  SerumLactate: {mean: 2.0,   sd: 0.5}
+
+  # --- Coag / inflammatory
+  Platelets:    {mean: 230,   sd: 20}
+  INR:          {mean: 1.0,   sd: 0.05}
+  CRP:          {mean: 30,    sd: 10}
+  IL6:          {mean: 15,    sd: 5}
+  Pct:          {mean: 0.7,   sd: 0.3}
+  Ferritin:     {mean: 350,   sd: 80}
+  D_Dimer:      {mean: 0.6,   sd: 0.2}
+
+  # --- Renal
+  Creatinine:   {mean: 1.3,   sd: 0.2}
+  BUN:          {mean: 24,    sd: 4}
+  UrineOutput:  {mean: 20,    sd: 10}     # mL/h, low from dehydration
+
+  # --- Gas exchange / support
+  PaO2_FiO2:    {mean: 340,   sd: 25}
+  Temp:         {mean: 37.2,  sd: 0.2}
+  Hb:           {mean: 15.0,  sd: 1.0}    # hemoconcentration
+
+  # --- Hemo / cardio
+  MAP:          {mean: 75,    sd: 5}
+  HR:           {mean: 110,   sd: 8}
+  CVP:          {mean: 6,     sd: 2}
+  CO:           {mean: 5.0,   sd: 0.6}
+
+  # --- Anticoag (off at baseline)
+  antiXa:       {mean: 0.0,   sd: 0.0}
+    SpO2:         {mean: 97,   sd: 2}
+  Mg2:          {mean: 2.0,  sd: 0.2}
+
+events:
+  # Insulin infusion started at 2 h
+  - at: 2h
+    change:
+      Glucose:      -30     # mg/dL per tick → falls with insulin + fluids
+      K:            -0.15   # insulin shifts K intracellularly
+      pH:           +0.02   # acidosis correction
+      Bicarbonate:  +0.8    # regenerates as ketones clear
+      Na:           +0.5    # pseudohyponatremia corrects as glucose drops
+      HR:           -2      # improving volume status/acid-base
+      UrineOutput:  +10     # mL/h per tick with resuscitation
+      MAP:          +0.5    # modest improvement
+  - at: 6h
+    plateau:
+      Glucose:      140
+      pH:           7.35
+      K:            3.8
+      Bicarbonate:  20
+      Na:           136
+      MAP:          82
+      HR:           88
+      UrineOutput:  120
+      CVP:          8
+      CO:           5.2
+      Hb:           14.2     # hemodilution as fluids replace deficit
+      # inflammatory markers typically lag — leave near baseline unless scenario demands otherwise

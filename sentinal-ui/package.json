@@ -1,0 +1,22 @@
+{
+  "name": "sentinal-ui",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "ts-node plumAplus-lantronix-ingest.ts",
+    "dry-run": "ts-node plumAplus-lantronix-ingest.ts --dry-run",
+    "mock:dry": "ts-node plumAplus-lantronix-ingest.ts --mock --dry-run",
+    "mock": "ts-node plumAplus-lantronix-ingest.ts --mock",
+    "sample": "ts-node plumAplus-lantronix-ingest.ts --sample"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.10.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

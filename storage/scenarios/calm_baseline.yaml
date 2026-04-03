@@ -1,0 +1,43 @@
+id: calm_baseline
+label: Stable elective-surgery recovery
+duration: 8h
+
+baseline:
+  # --- Electrolytes / metabolic
+  K:            {mean: 4.0,  sd: 0.15}
+  Na:           {mean: 138,  sd: 2}
+  Glucose:      {mean: 110,  sd: 10}
+  pH:           {mean: 7.42, sd: 0.02}
+  Bicarbonate:  {mean: 24,   sd: 2}
+  SerumLactate: {mean: 1.0,  sd: 0.2}
+
+  # --- Inflammatory / immune (mild post-op tone)
+  IL6:          {mean: 8,    sd: 3}
+  Pct:          {mean: 0.3,  sd: 0.1}
+  CRP:          {mean: 12,   sd: 4}
+  Ferritin:     {mean: 220,  sd: 40}
+  D_Dimer:      {mean: 0.3,  sd: 0.1}
+
+  # --- Renal
+  Creatinine:   {mean: 1.0,  sd: 0.1}
+  BUN:          {mean: 16,   sd: 3}
+  UrineOutput:  {mean: 60,   sd: 10}   # mL/h
+
+  # --- Coag / heme
+  Platelets:    {mean: 240,  sd: 25}
+  INR:          {mean: 1.0,  sd: 0.05}
+  Hb:           {mean: 13.2, sd: 0.5}
+  antiXa:       {mean: 0.0,  sd: 0.0}
+
+  # --- Gas exchange / support
+  PaO2_FiO2:    {mean: 380,  sd: 20}
+  Temp:         {mean: 36.8, sd: 0.2}
+
+  # --- Hemo / cardio
+  MAP:          {mean: 82,   sd: 4}
+  HR:           {mean: 78,   sd: 5}
+  CVP:          {mean: 6,    sd: 2}
+  CO:           {mean: 5.2,  sd: 0.4}
+  SpO2:         {mean: 97,   sd: 2}
+  Mg2:          {mean: 2.0,  sd: 0.2}
+events: []        # no insults; good for baseline demo

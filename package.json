@@ -1,0 +1,52 @@
+{
+    "private": true,
+    "scripts": {
+        "dev": "npm run development",
+        "development": "mix",
+        "watch": "mix watch",
+        "watch-poll": "mix watch -- --watch-options-poll=1000",
+        "hot": "mix watch --hot",
+        "prod": "npm run production",
+        "production": "mix --production"
+    },
+    "devDependencies": {
+        "autoprefixer": "^10.1.0",
+        "bootstrap-daterangepicker": "^3.1.0",
+        "flatpickr": "^4.6.9",
+        "fullcalendar": "^5.8.0",
+        "handlebars": "^4.7.7",
+        "izitoast": "^1.4.0",
+        "jsrender": "^1.0.5",
+        "laravel-mix": "^6.0.49",
+        "less": "^4.1.3",
+        "less-loader": "^11.1.0",
+        "lodash": "^4.17.19",
+        "postcss": "^8.2.1",
+        "postcss-import": "^12.0.1",
+        "resolve-url-loader": "^4.0.0",
+        "sass": "^1.36.0",
+        "sass-loader": "^12.1.0",
+        "vue-loader": "^16.8.3"
+    },
+    "dependencies": {
+        "@hotwired/turbo": "^7.1.0",
+        "@popperjs/core": "^2.11.8",
+        "apexcharts": "^3.29.0",
+        "axios": "^1.4.0",
+        "bootstrap": "^5.2.3",
+        "bootstrap-datepicker": "^1.9.0",
+        "bootstrap-datetimepicker": "^0.0.7",
+        "datatables": "^1.10.18",
+        "intl-tel-input": "^17.0.13",
+        "jquery": "^3.2.1",
+        "quill": "^1.3.7",
+        "select2": "^4.1.0-rc.0",
+        "vue": "^3.3.4",
+        "vue-axios": "^3.5.2",
+        "vue-router": "^4.2.2",
+        "vue-signature-pad": "^3.0.2",
+        "vue-template-compiler": "^2.7.14",
+        "vue3-toastify": "^0.1.11",
+        "vuex": "^4.0.2"
+    }
+}

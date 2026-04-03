@@ -1,0 +1,1 @@
+<a href="javascript:void(0)" class="badge bg-primary text-white fw-bolder" onclick="info({{ $row->id }})">{{ $row->name }}</a>

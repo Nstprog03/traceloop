@@ -1,0 +1,110 @@
+id: all_conflicts_fixed
+label: Max-conflict demo (hits every rule)
+duration: 6h            # 30-min ticks = 12 samples
+
+baseline:               # full catalogue so nothing is null
+  # --- Electrolytes / metabolic
+  K:            {mean: 5.3,  sd: 0.4}
+  Na:           {mean: 152,  sd: 2}
+  Glucose:      {mean: 190,  sd: 15}
+  pH:           {mean: 7.38, sd: 0.03}
+  Bicarbonate:  {mean: 24,   sd: 2}
+  SerumLactate: {mean: 1.2,  sd: 0.3}
+
+  # --- Inflammatory / immune
+  IL6:          {mean: 55,   sd: 3}
+  Pct:          {mean: 2.5,  sd: 0.1}
+  CRP:          {mean: 80,   sd: 10}
+  Ferritin:     {mean: 600,  sd: 90}
+  D_Dimer:      {mean: 1.2,  sd: 0.3}
+
+  # --- Renal
+  Creatinine:   {mean: 3.0,  sd: 0.1}
+  BUN:          {mean: 55,   sd: 5}
+  UrineOutput:  {mean: 30,   sd: 10}     # mL/h baseline
+
+  # --- Coag / heme
+  Platelets:    {mean: 230,  sd: 25}
+  INR:          {mean: 1.0,  sd: 0.05}
+  Hb:           {mean: 12.5, sd: 0.6}
+  antiXa:       {mean: 0.8,  sd: 0.2}
+
+  # --- Gas exchange / support
+  PaO2_FiO2:    {mean: 360,  sd: 20}
+  Temp:         {mean: 36.8, sd: 0.2}
+
+  # --- Hemo / cardio
+  MAP:          {mean: 90,   sd: 4}
+  HR:           {mean: 96,   sd: 6}
+  CVP:          {mean: 10,   sd: 2}
+  CO:           {mean: 4.6,  sd: 0.5}
+
+  SpO2:         {mean: 97,   sd: 2}
+  Mg2:          {mean: 2.0,  sd: 0.2}
+
+events:
+
+# 1) Opposing therapy: Heparin Dose & Protamine Dose overlap
+  - at: 0h02m
+    orders:
+      "Heparin Dose":    {rate: 900}        # starts continuous pump
+    change:
+      antiXa: +0.2                           # drift up with infusion
+  - at: 0h01m                                # 5-min overlap is enough
+    orders:
+      "Protamine Dose":  {bolus: 50}
+    change:
+      antiXa: -0.3                           # partial reversal while heparin running
+
+# 2) Opposing therapy: Loop diuretic Dose & KCl Dose overlap
+  - at: 0h04m
+    orders:
+      "Loop diuretic Dose": {rate: 20}
+      "KCl Dose":           {rate: 40}
+    change:
+      UrineOutput: +80                        # mL/h bump from diuretic
+      K:           -0.2                       # kaliuresis tendency (countered by KCl)
+      CVP:         -1                         # mild preload drop
+
+# 3) Guard-rail: Insulin Dose active, then K⁺ falls < 3.5 WITHOUT KCl Dose
+  - at: 0h05m
+    orders:
+      "Insulin Dose": {rate: 6}              # start insulin
+    change:                                   # no KCl running now
+      Glucose: -40
+      K:       -0.3
+      CO:      +0.1                           # slight improvement as acidosis/glucose fall
+  - at: 0h00m                                 # push K⁺ below 3.5 → rule fires
+    change:
+      K: -0.4
+
+# 4) Vital override: push K⁺ to 7.2 mmol L⁻¹
+  - at: 4h00m
+    orders:
+      "KCl Dose": {bolus: 80}
+    change:
+      K:  +3.1                                 # instant jump to ~7.2
+      HR: +6                                   # transient adrenergic response
+      MAP: -3                                  # brief vasodilation/arrhythmia risk window
+
+  - at: 1h10m
+    orders:
+      "VasoDose": {rate: 0.04}
+
+# 5) Recover so the run ends cleanly
+  - at: 5h
+    plateau:
+      K:            4.5
+      Glucose:      140
+      antiXa:       0.1
+      MAP:          82
+      HR:           88
+      CVP:          8
+      CO:           4.8
+      UrineOutput:  60
+      Bicarbonate:  24
+      Na:           148
+      CRP:          70
+      Ferritin:     520
+      D_Dimer:      0.9
+      Hb:           12.2

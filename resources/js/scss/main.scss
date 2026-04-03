@@ -1,0 +1,28 @@
+body {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hovered {
+  border: 2px dotted red !important;
+}
+
+.cursor-grab {
+  &:active,
+  &:focus {
+    cursor: grab;
+  }
+}
+
+table {
+  margin: 0 auto !important;
+}
+
+button {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+}

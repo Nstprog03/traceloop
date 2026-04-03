@@ -1,0 +1,85 @@
+@extends('layouts.app')
+@section('title')
+  {{ isset($data) ? 'Edit' : 'Add' }} Kiosk Questions
+@endsection
+
+@section('content')
+  <div class="container-fluid">
+    @if(session('success'))
+      <div class="alert alert-success">
+        {{ session('success') }}
+      </div>
+    @endif
+
+    @if($errors->any())
+      <div class="alert alert-danger">
+        <ul>
+          @foreach($errors->all() as $error)
+            <li>{{ $error }}</li>
+          @endforeach
+        </ul>
+      </div>
+    @endif
+
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <h1>{{ isset($data) ? 'Edit' : 'Add' }} Kiosk Questions</h1>
+      <a class="btn btn-outline-primary float-end"
+        href="{{ route('kioskQuestions.kioskQuestionsList') }}">{{ __('messages.common.back') }}
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <form method="post" action="{{ route('kioskQuestions.storeKioskQuestions') }}">
+          <input type="hidden" name="id" value="{{ isset($data) ? $data->id : null }}" />
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="mb-5">
+                <label for="input" class="form-label required">Input:</label>
+                <input type="text" class="form-control" id="input" name="input" placeholder="Enter Input here" value="{{ isset($data) ? $data->input : null }}">
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-5">
+                <label for="type" class="form-label required">Type:</label>
+                <input type="text" class="form-control" id="type" name="type" placeholder="Enter Type here" value="{{ isset($data) ? $data->type : null }}">
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="mb-5">
+                <label for="correct_answer" class="form-label">Correct Answer:</label>
+                <select class="form-control" id="correct_answer" name="correct_answer">
+                  <option value="Yes" {{ ($data ?? null) !== null && $data->correct_answer == 'Yes' ? 'selected' : '' }}>Yes</option>
+                  <option value="No" {{ ($data ?? null) !== null && $data->correct_answer == 'No' ? 'selected' : '' }}>No</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-5">
+                <label for="deferral" class="form-label">Deferral:</label>
+                <input type="text" class="form-control" id="deferral" name="deferral" placeholder="Enter Deferral here" value="{{ isset($data) ? $data->deferral : null }}">
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+@endsection
+
+@push('js-scripts')
+<script>
+  document.getElementById('zipcode').addEventListener('input', function(event) {
+    var value = event.target.value;
+    if (value.length > 5) {
+      event.target.value = value.slice(0, 5); // Trim the input to 5 digits
+    }
+  });
+</script>
+@endpush

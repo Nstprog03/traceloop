@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\QuestionField;
+use Illuminate\Support\Facades\Validator;
+
+class KioskQuestionsController extends Controller {
+  public function kioskQuestionsList() {
+    $fields = QuestionField::select('*')->orderBy('id','desc')->get();
+    return view('kioskQuestions.list',compact('fields'));
+  }
+
+  public function addKioskQuestions() {
+    return view('kioskQuestions.add');
+  }
+
+  public function editKioskQuestions($id) {
+    $data = QuestionField::select('*')->where('id', $id)->first();
+    return view('kioskQuestions.add',compact('data'));
+  }
+
+  public function storeKioskQuestions(Request $request) {
+    $rules = [
+      'input' => 'required',
+      'type' => 'required',
+    ];
+    $validator = Validator::make($request->all(), $rules);
+
+    if ($validator->fails()) {
+      return redirect()->back()->withErrors($validator)->withInput();
+    }
+
+    // Check if an ID is provided for editing
+    if ($request->has('id')) {
+      $addFields = QuestionField::findOrFail($request->id); 
+    } else {
+      $addFields = new QuestionField; 
+    }
+
+    $addFields->input = $request->input('input');
+    $addFields->type = $request->input('type');
+    $addFields->correct_answer = $request->input('correct_answer');
+    $addFields->deferral = $request->input('deferral');
+    $addFields->save();
+
+    if ($request->has('id')) {
+      return redirect()->route('kioskQuestions.kioskQuestionsList')->with('success', 'Kiosk Question updated successfully');
+    } else {
+      return redirect()->route('kioskQuestions.kioskQuestionsList')->with('success', 'Kiosk Question added successfully');
+    }
+  }
+}

@@ -1,0 +1,14 @@
+● mysql.service - MySQL Community Server
+     Loaded: loaded (]8;;file://blood-donation/lib/systemd/system/mysql.service/lib/systemd/system/mysql.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: deactivating (stop-sigterm) since Wed 2025-10-29 07:18:04 PDT; 9min ago
+   Main PID: 632341 (mysqld)
+     Status: "Server shutdown in progress"
+      Tasks: 36 (limit: 9476)
+     Memory: 2.9G
+        CPU: 1d 5h 52min 23.271s
+     CGroup: /system.slice/mysql.service
+             └─[0;38;5;245m632341 /usr/sbin/mysqld[0m
+
+Oct 29 07:18:04 blood-donation systemd[1]: Stopping mysql.service - MySQL Community Server...
+Oct 29 07:27:06 blood-donation systemd[1]: mysql.service: Sent signal SIGTERM to main process 632341 (mysqld) on client request.
+Notice: journal has been rotated since unit was started, output may be incomplete.

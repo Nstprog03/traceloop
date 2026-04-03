@@ -1,0 +1,91 @@
+id: hyperK_crush
+label: Potassium surge after multiple long-bone crush
+duration: 6h
+
+baseline:        # full variable list
+  # --- Electrolytes / metabolic
+  K:            {mean: 4.2,  sd: 0.2}
+  Na:           {mean: 137,  sd: 3}
+  Glucose:      {mean: 120,  sd: 15}
+  pH:           {mean: 7.40, sd: 0.02}
+  Bicarbonate:  {mean: 23,   sd: 2}
+  SerumLactate: {mean: 1.5,  sd: 0.3}
+
+  # --- Inflammatory / immune (trauma tone)
+  IL6:          {mean: 12,   sd: 4}
+  Pct:          {mean: 0.6,  sd: 0.2}
+  CRP:          {mean: 24,   sd: 6}
+  Ferritin:     {mean: 400,  sd: 80}
+  D_Dimer:      {mean: 0.6,  sd: 0.2}
+
+  # --- Renal
+  Creatinine:   {mean: 1.1,  sd: 0.2}
+  BUN:          {mean: 20,   sd: 3}
+  UrineOutput:  {mean: 50,   sd: 10}   # mL/h
+
+  # --- Coag / heme
+  Platelets:    {mean: 210,  sd: 20}
+  INR:          {mean: 1.1,  sd: 0.05}
+  Hb:           {mean: 13.4, sd: 0.6}
+  antiXa:       {mean: 0.0,  sd: 0.0}
+
+  # --- Gas exchange / support
+  PaO2_FiO2:    {mean: 360,  sd: 25}
+  Temp:         {mean: 36.9, sd: 0.2}
+
+  # --- Hemo / cardio
+  MAP:          {mean: 78,   sd: 5}
+  HR:           {mean: 92,   sd: 6}
+  CVP:          {mean: 8,    sd: 2}
+  CO:           {mean: 5.2,  sd: 0.5}
+  SpO2:         {mean: 97,   sd: 2}
+  Mg2:          {mean: 2.0,  sd: 0.2}
+
+events:
+  - at: 0h30m
+    change:
+      K:            +0.4
+      SerumLactate: +0.3
+      Temp:         +0.1
+      HR:           +4
+      UrineOutput:  -10
+      Bicarbonate:  -0.5
+      pH:           -0.01
+
+  - at: 2h
+    change:
+      K:            +0.5
+      Creatinine:   +0.2
+      MAP:          -5
+      UrineOutput:  -20
+      BUN:          +5
+      Bicarbonate:  -1.0
+      pH:           -0.02
+      CO:           -0.2
+      CVP:          +1
+
+  - at: 3h
+    plateau:
+      # primary triad
+      K:            7.1
+      Creatinine:   3.2
+      SerumLactate: 4.0
+      # shocky picture
+      MAP:          60
+      HR:           110
+      CO:           4.0
+      CVP:          10
+      UrineOutput:  10
+      BUN:          45
+      # acid-base & electrolytes
+      pH:           7.28
+      Bicarbonate:  18
+      Na:           135
+      # inflammation / heme
+      CRP:          80
+      Ferritin:     900
+      D_Dimer:      1.2
+      Hb:           13.0
+      # others steady-ish
+      PaO2_FiO2:    330
+      antiXa:       0.0

@@ -1,0 +1,1 @@
+$('[name="options[]"]').tagsinput({tagClass:"tag-label label-default",confirmKeys:[13]}),$('[name="type"]').on("change",(function(n){-1!=["select","radio","checkbox"].indexOf($(this).val())?$("#options-container").show():$("#options-container").hide()}));
